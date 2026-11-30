@@ -8,7 +8,8 @@ correo: egardee@unav.es
 orcid: 0000-0001-8993-8211
 retrato: /imagenes/junta/edurne-garde-eransus.jpg
 biodata: /wp-content/uploads/2025/12/biodata_edurne_2526.pdf
-orden: 4
+orden: 10
+curso: 2025-2026
 ---
 Edurne Garde Eransus (Pamplona, 1998) es graduada en Filología Hispánica y Periodismo por la Universidad de Navarra (2016-2021), premio extraordinario en ambos grados. Realizó el Máster en Formación del Profesorado en la especialidad de Lengua Castellana en la Universidad de Murcia (2021-2022).
 

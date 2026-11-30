@@ -1,4 +1,4 @@
-{{- /* One board member. Context: dict "c" (the entry in data/juntas) "current" (bool) "level" (heading level). Values left empty in the entry come from the member page it names; the current board shows the member page's portrait. A card with ORCID but no email keeps an empty email row, so the iDs line up. */ -}}
+{{- /* One board member. Context: dict "c" (the entry in data/juntas) "current" (bool) "level" (heading level). Values left empty in the entry come from the member page it names, and the name links to that page; only the current board shows the portrait. A card with ORCID but no email keeps an empty email row, and a current card without portrait keeps an empty portrait slot, so the rows line up. */ -}}
 {{- $c := .c -}}
 {{- $m := cond (ne $c.miembro "") (site.GetPage (printf "/junta-directiva/%s" $c.miembro)) nil -}}
 {{- $cargo := $c.cargo }}{{ $nombre := $c.nombre }}{{ $uni := $c.universidad }}{{ $orcid := $c.orcid }}{{ $correo := $c.correo }}{{ $retrato := "" -}}
@@ -15,9 +15,11 @@
           {{- $f := printf "static%s" $retrato }}
           {{- $cfg := cond (fileExists $f) (images.Config $f) dict }}
           <img class="member__portrait" src="{{ $retrato | relURL }}"{{ with $cfg }} width="{{ .Width }}" height="{{ .Height }}"{{ end }} alt="" decoding="async">
+          {{- else if .current }}
+          <span class="member__portrait member__portrait--hueco" aria-hidden="true"></span>
           {{- end }}
           <p class="member__role">{{ $cargo }}</p>
-          <h{{ .level }} class="member__name">{{ if and .current $m }}<a href="{{ $m.RelPermalink }}">{{ $nombre }}</a>{{ else }}{{ $nombre }}{{ end }}</h{{ .level }}>
+          <h{{ .level }} class="member__name">{{ if $m }}<a href="{{ $m.RelPermalink }}">{{ $nombre }}</a>{{ else }}{{ $nombre }}{{ end }}</h{{ .level }}>
           <p class="member__uni">{{ $uni | safeHTML }}</p>
           {{- if or $correo $orcid }}
           <div class="member__links">{{ with $correo }}{{ partial "contact-email.html" . }}{{ else }}<span class="contact contact--hueco" aria-hidden="true">{{ partial "icons/envelope.html" "contact__ico" }}<span>&nbsp;</span></span>{{ end }}{{ with $orcid }}{{ partial "contact-orcid.html" . }}{{ end }}</div>

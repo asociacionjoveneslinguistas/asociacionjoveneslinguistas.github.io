@@ -352,7 +352,7 @@ content:
     fields: *convocatoria
 
   - name: miembros
-    label: Junta Directiva (miembros actuales)
+    label: Junta Directiva (páginas de miembros)
     type: collection
     path: content/junta-directiva
     format: yaml-frontmatter
@@ -381,7 +381,7 @@ content:
         label: Cargo
         type: string
       - name: universidad
-        label: Universidad
+        label: Universidad (si son dos, sepáralas con <br>)
         type: string
       - name: correo
         label: Correo electrónico
@@ -405,6 +405,30 @@ content:
       - name: orden
         label: Orden en la lista
         type: number
+      - name: curso
+        label: Curso de la Junta, solo para antiguos miembros (p. ej. 2025-2026)
+        type: string
+        pattern:
+          regex: ^$|^\d{4}-\d{4}$
+          message: Formato 2025-2026
+      - name: perfil
+        label: Perfil investigador (opcional)
+        type: object
+        fields:
+          - name: palabras_clave
+            label: Palabras clave
+            type: string
+            list: true
+          - name: doctorado
+            label: Doctorado
+            type: string
+          - name: tesis
+            label: Tesis doctoral (título y año)
+            type: string
+          - name: lineas
+            label: Líneas de investigación
+            type: string
+            list: true
       - name: layout
         type: string
         hidden: true
@@ -493,7 +517,7 @@ content:
         list: true
         fields:
           - name: miembro
-            label: Miembro actual (deja vacíos los campos siguientes para tomar sus datos)
+            label: Página del miembro (los campos que dejes vacíos se toman de ella)
             type: reference
             options:
               collection: miembros

@@ -8,7 +8,8 @@ correo: olga.popova@uca.es
 orcid: 0000-0001-7084-3140
 retrato: /imagenes/junta/olga-popova.jpg
 biodata: /wp-content/uploads/2025/12/biodata_olga_2526.pdf
-orden: 1
+orden: 8
+curso: 2025-2026
 ---
 Olga Popova (Obluchye, Rusia, 1997) es graduada en Lingüística (Traducción y Traductología) por la Universidad Estatal de Irkutsk (Rusia) (2015-2019), con mención honorífica, Experta Universitaria en Español para Fines Específicos y Traducción Especializada de Ruso y Español por la Universidad de Cádiz (2019-2020) y Máster en Comunicación Internacional por la Universidad de Cádiz (2020-2021).
 

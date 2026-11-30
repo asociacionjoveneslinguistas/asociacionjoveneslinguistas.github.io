@@ -8,7 +8,8 @@ correo: imdelbarrio@us.es
 orcid: 0000-0002-8269-3052
 retrato: /imagenes/junta/irene-martin-del-barrio.jpg
 biodata: /wp-content/uploads/2025/12/biodata_irene_2526.pdf
-orden: 3
+orden: 9
+curso: 2025-2026
 ---
 Irene Martín del Barrio (Madrid, 1996) es graduada en Español: Lengua y Literatura por la Universidad Complutense de Madrid (2018), máster en Estudios Lingüísticos, Literarios y Culturales por la Universidad de Sevilla (2019) y doctora en Estudios Filológicos por la Universidad de Sevilla (2025). Durante el grado, recibió dos becas de excelencia de la Comunidad de Madrid y desarrolló sus estudios de máster con una beca de colaboración. En su trayectoria predoctoral, contó con la ayuda de un contrato FPU19/00692 dentro del Departamento de Lengua Española, Lingüística y Teoría de la Literatura.
 

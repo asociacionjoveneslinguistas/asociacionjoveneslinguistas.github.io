@@ -88,6 +88,8 @@
 .tab:active { transform: translateY(1px); }
 .curso[hidden] { display: none; }
 .curso:focus-visible { outline-offset: var(--space-xs); }
+/* A link to a course (#curso-2025-2026 from a former member's page, #historico from /juntas-anteriores/) lands below the docked bar */
+.curso, .curso__hist { scroll-margin-top: calc(var(--dock-h, 3.25rem) + 2 * var(--space-sm)); }
 .js .yearpanel .year__title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 html:not(.js) .years__tabs { display: none; }
 html:not(.js) .curso[hidden] { display: block; }
@@ -95,6 +97,7 @@ html:not(.js) .curso--pasado ~ .curso--pasado .curso__hist { display: none; }
 
 /* Portrait on the current board's cards (chosen 24 Nov 2026) */
 .member__portrait {
+  display: block;
   width: 5rem;
   height: auto;
   aspect-ratio: 1;
@@ -102,6 +105,7 @@ html:not(.js) .curso--pasado ~ .curso--pasado .curso__hist { display: none; }
   border-radius: var(--radius-pill);
   object-fit: cover;
 }
+.member__portrait--hueco { visibility: hidden; }
 .former { column-gap: var(--space-xl); margin-top: var(--space-xl); }
 .former li { padding-block: var(--space-2xs); border-top: var(--rule-hair) solid var(--color-hairline); break-inside: avoid; }
 
@@ -122,6 +126,19 @@ html:not(.js) .curso--pasado ~ .curso--pasado .curso__hist { display: none; }
 .person__facts .member__role { font-size: var(--text-base); }
 .person__facts .member__uni { font-size: var(--text-base); }
 .person__facts .more--back { margin-bottom: var(--space-md); }
+/* «Perfil investigador» panel in the photo column (30 Nov 2026, the user's mix: the tint panel, option C's order, option B's spacing) */
+.perfil { display: grid; align-content: start; justify-self: stretch; gap: var(--space-lg); margin-top: var(--space-xl); padding: var(--space-xl) var(--space-lg); border-radius: var(--radius-block); background: var(--color-tint); color: var(--color-ink); }
+.perfil .facts__title { font-size: var(--text-lg); }
+.perfil .facts__list { gap: var(--space-md); }
+.perfil .fact { gap: var(--space-2xs); }
+.perfil .fact dt, .perfil__label { letter-spacing: var(--tracking-label); }
+.perfil__lead { display: grid; gap: var(--space-2xs); padding-bottom: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-panel); }
+.perfil__label { color: var(--color-heading); font-size: var(--text-sm); font-weight: 600; line-height: var(--leading-head); }
+.perfil__tesis { color: var(--color-heading); font-family: var(--font-display); font-size: var(--text-base); font-weight: 800; line-height: 1.25; letter-spacing: var(--tracking-head); }
+.perfil__claves { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.perfil__claves li { padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-pill); background: var(--color-panel); color: var(--color-heading); font-size: var(--text-sm); font-weight: 500; line-height: var(--leading-head); }
+.perfil__lineas { padding-inline-start: var(--space-lg); list-style: disc; }
+.perfil__lineas li::marker { color: var(--color-heading); }
 
 /* Socios fundadores */
 .founders { column-gap: var(--space-2xl); }
@@ -177,6 +194,8 @@ html:not(.js) .curso--pasado ~ .curso--pasado .curso__hist { display: none; }
   .person { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-lg); }
   .person__facts { grid-column: 1 / span 4; }
   .person__bio { grid-column: 6 / span 7; }
+  .perfil .fact { grid-template-columns: minmax(0, 1fr); }
+  .perfil .fact dd { grid-column: 1; }
 }
 @media (min-width: 75rem) {
   .founders { columns: 2; }

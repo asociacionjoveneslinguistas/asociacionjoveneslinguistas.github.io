@@ -1,0 +1,23 @@
+{{- /* «Perfil investigador» of a member page, in the photo column (the user's choices, 30 Nov 2026): the fields of the board carousel's research slide, thesis first, research lines as a list. Context: .Params.perfil. */ -}}
+{{- with . }}
+<aside class="perfil" aria-labelledby="perfil">
+  <h2 class="facts__title" id="perfil">Perfil investigador</h2>
+  {{- with .tesis }}
+  <div class="perfil__lead">
+    <p class="perfil__label">Tesis doctoral</p>
+    <p class="perfil__tesis">{{ partial "nobr-paren.html" (. | markdownify | plainify) }}</p>
+  </div>
+  {{- end }}
+  <dl class="facts__list">
+    {{- with .palabras_clave }}
+    <div class="fact"><dt>Palabras clave</dt><dd><ul class="perfil__claves">{{ range . }}<li>{{ . }}</li>{{ end }}</ul></dd></div>
+    {{- end }}
+    {{- with .doctorado }}
+    <div class="fact"><dt>Doctorado</dt><dd>{{ . | markdownify }}</dd></div>
+    {{- end }}
+    {{- with .lineas }}
+    <div class="fact"><dt>Líneas de investigación</dt><dd><ul class="perfil__lineas">{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul></dd></div>
+    {{- end }}
+  </dl>
+</aside>
+{{- end }}
