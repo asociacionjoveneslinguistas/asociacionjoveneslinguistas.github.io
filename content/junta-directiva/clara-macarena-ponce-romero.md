@@ -8,6 +8,17 @@ correo: clara.ponce@usc.es
 orcid: 0009-0007-7304-1144
 retrato: /imagenes/junta/clara-macarena-ponce-romero.jpg
 orden: 6
+perfil:
+  tesis: '*Cognición y comunicación en etapas tempranas. Intenciones y consciencia en el habla infantil* (2026)'
+  palabras_clave:
+  - cognición
+  - adquisición del lenguaje
+  - intenciones comunicativas
+  doctorado: Programa de Doctorado en Lingüística de la USC
+  lineas:
+  - adquisición del lenguaje
+  - didáctica de la lengua y la literatura
+  - innovación educativa
 ---
 Clara Macarena Ponce Romero (Porto do Son, 1997) es doctora en Lingüística por la Universidad de Santiago de Compostela, con una tesis sobre las intenciones comunicativas y la emergencia de la consciencia en el habla infantil. Graduada en Lengua y Literatura Españolas por la Universidad de Santiago de Compostela (2022), cursa el Máster Universitario en Profesorado en la Universidad de A Coruña (2022) y el Máster Interuniversitario en Lingüística Aplicada (2023). Es titulada asimismo en Enseñanzas Artísticas Superiores de Música, en las especialidades de violín (2021) y viola (2025), por el Conservatorio Superior de Música de Vigo.
 

@@ -8,6 +8,19 @@ correo: estela.fidalgo.garra@usc.gal
 orcid: 0000-0001-9332-5901
 retrato: /imagenes/junta/estela-fidalgo-garra.jpg
 orden: 4
+perfil:
+  tesis: '*(Des)cortesía na produción do piropo en galego* (en curso)'
+  palabras_clave:
+  - piropo
+  - (des)cortesía
+  - actos de habla
+  - gallego
+  - ideologías lingüísticas
+  doctorado: 'Programa de Doctorado en Lingüística<br>Escuela de Doctorado Internacional de la <span lang="gl">Universidade de Santiago de Compostela</span>'
+  lineas:
+  - pragmática de las interacciones socioafectivas
+  - ideologías lingüísticas, identidades y poder
+  - usos y discursos sobre el gallego en la comunicación digital
 ---
 Estela Fidalgo-Garra (Silleda, 1997) es graduada en Lengua y Literatura Gallegas por la Universidade de Santiago de Compostela (USC), donde también cursó el Máster Universitario en Profesorado de Educación Secundaria Obligatoria y Bachillerato, Formación Profesional y Enseñanza de Lenguas. Entre 2022 y 2026 fue beneficiaria de un contrato predoctoral de la Xunta de Galicia en el Departamento de Filoloxía Galega de la USC. Actualmente, es profesora sustituta en esta universidad e investigadora adscrita al Instituto da Lingua Galega (ILG), donde forma parte del grupo de investigación Filoloxía e Lingüística Galega (FILGA).
 
