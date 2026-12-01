@@ -22,16 +22,19 @@ antiguos:
   - Gancedo Ruiz, Marta
   - García González, Vega María
   - García Pérez, José
+  - Garde Eransus, Edurne
   - Henter, Sarah
   - Iraceburu Jiménez, Maite
   - Jiménez Berrio, Felipe
   - Jiménez Palmero, Diego
   - Lastres López, Cristina
   - López Cortés, Natalia
+  - Martín del Barrio, Irene
   - Navarro Ciurana, David
   - Ogneva, Anastasiia
   - Padilla Herrada, M.ª Soledad
   - Pérez Béjar, Víctor
+  - Popova, Olga
   - Sánchez López, Marta
   - Soler Bonafont, M.ª Amparo
 ---
