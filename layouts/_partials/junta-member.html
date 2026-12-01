@@ -19,7 +19,8 @@
           <span class="member__portrait member__portrait--hueco" aria-hidden="true"></span>
           {{- end }}
           <p class="member__role">{{ $cargo }}</p>
-          <h{{ .level }} class="member__name">{{ if $m }}<a href="{{ $m.RelPermalink }}">{{ $nombre }}</a>{{ else }}{{ $nombre }}{{ end }}</h{{ .level }}>
+          {{- $nombre = replaceRE `(\S+-\S+)` `<span class="nobr">$1</span>` (htmlEscape $nombre) | safeHTML }}
+          <h{{ .level }} class="member__name">{{ if $m }}<a href="{{ $m.RelPermalink }}"><span>{{ $nombre }}</span></a>{{ else }}{{ $nombre }}{{ end }}</h{{ .level }}>
           <p class="member__uni">{{ $uni | safeHTML }}</p>
           {{- if or $correo $orcid }}
           <div class="member__links">{{ with $correo }}{{ partial "contact-email.html" . }}{{ else }}<span class="contact contact--hueco" aria-hidden="true">{{ partial "icons/envelope.html" "contact__ico" }}<span>&nbsp;</span></span>{{ end }}{{ with $orcid }}{{ partial "contact-orcid.html" . }}{{ end }}</div>
