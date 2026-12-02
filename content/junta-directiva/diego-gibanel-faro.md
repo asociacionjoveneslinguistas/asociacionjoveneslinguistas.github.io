@@ -6,7 +6,6 @@ universidad: Universidad de Alcalá
 correo: diego.gibanel@uah.es
 orcid: 0009-0001-9924-3381
 retrato: /imagenes/junta/diego-gibanel-faro.jpg
-biodata: /wp-content/uploads/2025/12/biodata_diego_2526.pdf
 orden: 3
 perfil:
   palabras_clave:
@@ -15,11 +14,11 @@ perfil:
     - expresividad
     - periferia izquierda
   doctorado: Estudios Lingüísticos, Literarios y Teatrales (UAH)
-  tesis: Las estructuras qu- enfáticas en español (en curso)
+  tesis: Las estructuras qu- enfáticas del español (en curso)
   lineas:
     - sintaxis formal
-    - interfax sintaxis-semántica
-    - expresividad linguística
+    - interfaz sintaxis-semántica
+    - expresividad lingüística
     - epistemicidad
     - lenguaje inclusivo
 layout: miembro
@@ -30,6 +29,6 @@ Sus líneas de investigación se centran en la sintaxis formal del español, la 
 
 Forma parte del grupo de investigación «Lingüística Teórica» de la Universidad de Alcalá, del Departamento de Filología, Comunicación y Documentación de dicha universidad y del proyecto «Evidencialidad, Perspectivización y Subjetivización en las Interficies de la Lengua - II (EPSILtwo)» (PID2023-148755NB-I00).
 
-Además, estudia el Grado en Historia del Arte en la Universidad Nacional de Educación a Distancia y la Microcredencial en Pedagogía Antifascista en la Universidad de León. Ha desempeñado distintas labores de gestión, siendo Presidente del Consejo de Estudiantes de la Universidad de Alcalá (2022-2024), miembro del Consejo Universitario de la Comunidad de Madrid (2022-2024) o del Consejo de Estudiantes Universitario del Estado (2024-2025), entre otros. También es primer presidente de la Asociación de Representantes de Estudiantes de Lenguas y Literaturas (ARELL) y miembro de la asociación Dignidad Investigadora Madrid (DigniMad).
+Además, estudia el Grado en Historia del Arte en la Universidad Nacional de Educación a Distancia y la Microcredencial en Pedagogía Antifascista en la Universidad de León. Ha desempeñado distintas labores de gestión, siendo Presidente del Consejo de Estudiantes de la Universidad de Alcalá (2022-2024), miembro del Consejo Universitario de la Comunidad de Madrid (2022-2024) o del Consejo de Estudiantes Universitario del Estado (2024-2025), entre otros. También fue el primer presidente de la Asociación de Representantes de Estudiantes de Lenguas y Literaturas (ARELL) y es miembro de la asociación Dignidad Investigadora Madrid (DigniMad).
 
 Es miembro de la Asociación de Jóvenes Lingüistas desde el año 2023, y de su junta directiva desde el año 2024, donde ha desarrollado la labor de Vocal maquetador y Vocal de redes sociales.  En la actualidad, es el tesorero de la asociación y forma parte del comité editorial de la revista *Estudios Interlingüísticos*.
