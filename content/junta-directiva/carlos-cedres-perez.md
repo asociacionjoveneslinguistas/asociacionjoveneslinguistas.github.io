@@ -8,6 +8,19 @@ correo: carlos.cedres@ulpgc.es
 orcid: 0009-0007-0696-5654
 retrato: /imagenes/junta/carlos-cedres-perez.jpg
 orden: 2
+perfil:
+  tesis: '*Estudio sociolingüístico de la intensificación pragmática en los corpus PRESEEA y Ameresco* (en curso)'
+  palabras_clave:
+  - intensificación pragmática
+  - sociolingüística
+  - PRESEEA
+  - Ameresco
+  - (des)cortesía
+  doctorado: Programa de Doctorado en Estudios Lingüísticos y Literarios en sus Contextos Socioculturales de la Universidad de Las Palmas de Gran Canaria
+  lineas:
+  - sociopragmática
+  - variacionismo
+  - análisis pragmático del discurso digital
 ---
 Carlos Cedrés Pérez (Las Palmas de Gran Canaria, 1995) es doctorando en Lengua Española por la Universidad de Las Palmas de Gran Canaria (ULPGC), donde escribe una tesis sobre intensificación pragmática desde un punto de vista sociolingüístico en los corpus PRESEEA-LP y Ameresco-LP. Es graduado en Lengua Española y Literaturas Hispánicas por la ULPGC, y tiene tres másteres: uno en Traducción Profesional en esta misma Universidad, otro en Patrimonio Audiovisual en la Universidad Complutense, y el Máster de Formación del Profesorado por la ULPGC.
 
