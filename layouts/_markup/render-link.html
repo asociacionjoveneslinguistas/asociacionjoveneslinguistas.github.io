@@ -1,9 +1,12 @@
-{{- /* Links in Markdown. A link titled "Descarga" becomes a document row: the name as text and «Descarga» as the link (the Congreso and Premios pattern). */ -}}
+{{- /* Links in Markdown. A link titled "Descarga" becomes a document row: the name as text and «Descarga» as the link (the Congreso and Premios pattern).
+       Footnote links (#_ftn1, #_ftnref1) get the id of the other end, which the Pages CMS editor cannot keep. */ -}}
 {{- $u := .Destination -}}
 {{- $href := cond (hasPrefix $u "/") (relURL $u) $u -}}
 {{- if eq .Title "Descarga" -}}
 {{- $id := printf "doc-%s" (substr (md5 $u) 0 8) -}}
 <span class="doc__name" id="{{ $id }}">{{ .Text }}</span> <a class="doc__get" href="{{ $href }}" aria-describedby="{{ $id }}">Descarga</a>
 {{- else -}}
-<a href="{{ $href }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if hasPrefix $u "http" }} rel="noopener"{{ end }}>{{ .Text }}</a>
+{{- $ancla := "" -}}
+{{- if findRE `^#_ftn\d+$` $u -}}{{- $ancla = replace $u "#_ftn" "_ftnref" -}}{{- else if findRE `^#_ftnref\d+$` $u -}}{{- $ancla = replace $u "#_ftnref" "_ftn" -}}{{- end -}}
+<a href="{{ $href }}"{{ with $ancla }} id="{{ . }}"{{ end }}{{ with .Title }} title="{{ . }}"{{ end }}{{ if hasPrefix $u "http" }} rel="noopener"{{ end }}>{{ .Text }}</a>
 {{- end -}}

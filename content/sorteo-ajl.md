@@ -10,7 +10,7 @@ Desde la Asociación de Jóvenes Lingüistas ponemos en marcha un **sorteo** cad
 
 **Modo de participación**
 
-Aquellos que quieran participar tendrán que cumplir los requisitos establecidos en el punto anterior. Además, para entrar en el sorteo, los participantes tendrán que colgar en una red social (**Twitter/X**, **Bluesky** o **Instagram** –**historia**<a href="#_ftn1" id="_ftnref1">[1]</a>–) una fotografía relacionada con el congreso y etiquetar al perfil de la Asociación y al del Congreso. Serán bienvenidas publicaciones donde aparezcan imágenes de comunicaciones, conferencias plenarias, actividades sociales, grupos de compañeros y también otras de carácter individual donde nos contéis algo sobre vuestra intervención o vuestra experiencia en el congreso.
+Aquellos que quieran participar tendrán que cumplir los requisitos establecidos en el punto anterior. Además, para entrar en el sorteo, los participantes tendrán que colgar en una red social (**Twitter/X**, **Bluesky** o **Instagram** –**historia**[\[1\]](#_ftn1)–) una fotografía relacionada con el congreso y etiquetar al perfil de la Asociación y al del Congreso. Serán bienvenidas publicaciones donde aparezcan imágenes de comunicaciones, conferencias plenarias, actividades sociales, grupos de compañeros y también otras de carácter individual donde nos contéis algo sobre vuestra intervención o vuestra experiencia en el congreso.
 
 Los miembros de la Junta Directiva no participarán en el sorteo.
 
@@ -36,4 +36,4 @@ Una vez comprado el libro, el ganador tendrá que subir una foto con el premio a
 
 ---
 
-<a href="#_ftnref1" id="_ftn1">[1]</a> En el caso de la red social Instagram, la foto se deberá subir necesariamente en formato de historia. Recordamos aquí que este año serán válidas solamente las publicaciones que mencionen las cuentas oficiales de la AJL y también las cuentas del congreso.
+[\[1\]](#_ftnref1) En el caso de la red social Instagram, la foto se deberá subir necesariamente en formato de historia. Recordamos aquí que este año serán válidas solamente las publicaciones que mencionen las cuentas oficiales de la AJL y también las cuentas del congreso.

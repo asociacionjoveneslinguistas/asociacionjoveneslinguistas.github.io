@@ -6,9 +6,9 @@ documento:
   archivo: /wp-content/uploads/2025/02/ajl-sel-convenio-firmado.pdf
   enlace: '**Consulta el texto completo del convenio AJL-SEL aquí**'
 logos:
-- imagen: /wp-content/uploads/2025/02/logo-sel-vector-1-edited-1.png
+- imagen: /imagenes/convenio/logo-sel-vector-1-edited-1.png
   ancho: 244
-- imagen: /wp-content/uploads/2024/11/whatsapp-image-2024-11-24-at-15.43.51.jpeg
+- imagen: /imagenes/convenio/whatsapp-image-2024-11-24-at-15.43.51.jpeg
   ancho: 246
 ---
 Desde 2025, la Asociación de Jóvenes Lingüistas (AJL) y la Sociedad Española de Lingüística (SEL) cuentan con un convenio de colaboración para favorecer la interacción entre sus asociados y para promover el apoyo mutuo en actividades académicas y científicas.

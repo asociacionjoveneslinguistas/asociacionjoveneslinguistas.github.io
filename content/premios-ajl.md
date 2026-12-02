@@ -71,8 +71,8 @@ La convocatoria **2026** **(V Edición)** estará abierta a todas las personas i
 
 Los únicos requisitos necesarios para poder optar a estos premios son:
 
-i) Haber sido socio de la Asociación al menos un año durante la realización de la tesis doctoral, sin formar ni haber formado parte de la Junta Directiva, según lo recogido en el Artículo 28 del Reglamento de Régimen Interno de la AJL.\
-ii) Que la temática abordada en la tesis doctoral esté relacionada con las líneas de investigación de la AJL.
+*i)* Haber sido socio de la Asociación al menos un año durante la realización de la tesis doctoral, sin formar ni haber formado parte de la Junta Directiva, según lo recogido en el Artículo 28 del Reglamento de Régimen Interno de la AJL.\
+*ii)* Que la temática abordada en la tesis doctoral esté relacionada con las líneas de investigación de la AJL.
 
 La comisión evaluadora de los premios AJL estará conformada por tres miembros del Comité Científico de la revista *Estudios Interlingüísticos* y por dos miembros la Junta Directiva de la Asociación: presidenta y secretaria. Dicha comisión evaluará las solicitudes de acuerdo con los parámetros desarrollados en las bases.
 
