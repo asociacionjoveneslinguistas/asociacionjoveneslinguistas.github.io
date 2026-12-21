@@ -856,6 +856,167 @@ content:
             label: Aviso de protección de datos
             type: text
 
+  - name: difusion
+    label: Difusión (formulario de anuncios y boletín)
+    type: file
+    path: data/difusion.yaml
+    format: yaml
+    fields:
+      - name: accion
+        type: string
+        hidden: true
+      - name: entradilla
+        label: Texto sobre el formulario
+        type: text
+      - name: formulario
+        label: Formulario de difusión
+        type: object
+        fields:
+          - name: titulo
+            label: Título sobre el formulario
+            type: string
+          - name: campos
+            label: Campos (el orden es el del formulario; los identificadores no se cambian)
+            type: object
+            list: true
+            fields:
+              - name: etiqueta
+                label: Etiqueta
+                type: string
+              - name: ayuda
+                label: Texto de ayuda bajo el campo
+                type: string
+              - name: opciones
+                label: Opciones (solo en «Tipo de anuncio»)
+                type: string
+                list: true
+              - name: vacio
+                label: Texto de la opción vacía
+                type: string
+              - name: boton
+                label: Texto del botón de archivo
+                type: string
+              - name: sin_archivo
+                label: Texto sin archivo elegido
+                type: string
+              - name: nombre
+                type: string
+                hidden: true
+              - name: tipo
+                type: string
+                hidden: true
+              - name: obligatorio
+                type: boolean
+                hidden: true
+              - name: mitad
+                type: boolean
+                hidden: true
+              - name: autocompletar
+                type: string
+                hidden: true
+              - name: maximo
+                type: number
+                hidden: true
+          - name: boton
+            label: Texto del botón
+            type: string
+          - name: enviando
+            label: Mensaje mientras se envía
+            type: string
+          - name: codigo
+            label: Paso del código
+            type: object
+            fields:
+              - { name: titulo, label: Título, type: string }
+              - { name: texto, label: "Texto ({correo} se sustituye por la dirección)", type: text }
+              - { name: etiqueta, label: Etiqueta del campo, type: string }
+              - { name: boton, label: Texto del botón, type: string }
+              - { name: reenviar, label: Enlace para pedir otro código, type: string }
+              - { name: reenviado, label: Mensaje tras pedir otro código, type: string }
+          - name: enviado
+            label: Mensaje final
+            type: object
+            fields:
+              - { name: titulo, label: Título, type: string }
+              - { name: texto, label: "Texto ({correo} se sustituye por la dirección)", type: text }
+          - name: errores
+            label: Mensajes de error
+            type: object
+            fields:
+              - { name: codigo, label: Código incorrecto, type: string }
+              - { name: caducado, label: Código caducado, type: string }
+              - { name: limite, label: Demasiados códigos, type: string }
+              - { name: archivo, label: Archivo no válido, type: string }
+              - { name: general, label: Fallo general, type: string }
+          - name: aviso
+            label: Aviso de protección de datos
+            type: text
+      - name: boletin
+        label: Caja del boletín
+        type: object
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: texto, label: Texto, type: text }
+          - { name: etiqueta, label: Etiqueta del campo, type: string }
+          - { name: boton, label: Texto del botón, type: string }
+          - { name: enviando, label: Mensaje mientras se envía, type: string }
+          - { name: enviado, label: Mensaje tras el envío, type: string }
+          - { name: confirmado, label: Mensaje al volver de confirmar la suscripción, type: string }
+          - { name: error, label: Mensaje si falla, type: string }
+          - { name: aviso, label: Aviso bajo la caja, type: text }
+      - name: decision
+        label: Página de decisión de la Junta (/difusion/decision/)
+        type: object
+        fields:
+          - { name: cargando, label: Mensaje mientras carga, type: string }
+          - name: aceptar
+            label: Aceptar
+            type: object
+            fields:
+              - { name: titulo, label: Título, type: string }
+              - { name: texto, label: "Texto ({titulo} = título de la propuesta)", type: string }
+          - name: descartar
+            label: Descartar
+            type: object
+            fields:
+              - { name: titulo, label: Título, type: string }
+              - { name: texto, label: "Texto ({titulo} = título de la propuesta)", type: string }
+          - { name: boton, label: Botón de confirmar, type: string }
+          - { name: volver, label: Enlace para volver, type: string }
+          - { name: guardando, label: Mensaje mientras se guarda, type: string }
+          - name: aceptada
+            label: Tras aceptar
+            type: object
+            fields:
+              - { name: titulo, label: Título, type: string }
+              - { name: texto, label: "Texto ({titulo}, {correo})", type: string }
+          - name: descartada
+            label: Tras descartar
+            type: object
+            fields:
+              - { name: titulo, label: Título, type: string }
+              - { name: texto, label: "Texto ({titulo})", type: string }
+          - name: ya
+            label: Propuesta ya decidida
+            type: object
+            fields:
+              - { name: titulo, label: Título, type: string }
+              - { name: texto, label: "Texto ({titulo}, {estado})", type: string }
+              - { name: detalle, label: "Detalle ({por}, {el})", type: string }
+          - name: no_valido
+            label: Enlace no válido
+            type: object
+            fields:
+              - { name: titulo, label: Título, type: string }
+              - { name: texto, label: Texto, type: string }
+          - name: no_encontrada
+            label: Propuesta no encontrada
+            type: object
+            fields:
+              - { name: titulo, label: Título, type: string }
+              - { name: texto, label: Texto, type: string }
+          - { name: error, label: Mensaje si falla, type: string }
+
   - name: menu
     label: Menú y mapa del sitio
     type: file

@@ -1,0 +1,87 @@
+{{ define "main" }}
+  {{- $d := hugo.Data.difusion }}
+  {{- $f := $d.formulario }}
+  {{- $b := $d.boletin }}
+  {{- $accion := site.Params.difusionaccion | default $d.accion }}
+  <section class="sec sec--page cformsec" aria-labelledby="dform-title">
+    <div class="wrap">
+      <h2 class="sec__head" id="dform-title">{{ $f.titulo }}</h2>
+      <p class="difusion__lead">{{ $d.entradilla }}</p>
+      <div class="difusion__grid">
+        <div class="card bleed cform__card">
+          <div class="cform dform" id="dform" data-accion="{{ $accion }}" data-estado="formulario"
+            data-enviando="{{ $f.enviando }}" data-reenviado="{{ $f.codigo.reenviado }}"
+            data-err-codigo="{{ $f.errores.codigo }}" data-err-caducado="{{ $f.errores.caducado }}" data-err-limite="{{ $f.errores.limite }}"
+            data-err-archivo="{{ $f.errores.archivo }}" data-err-general="{{ $f.errores.general }}">
+            <form class="dform__state dform__state--formulario" novalidate>
+              <div class="dform__fields">
+              {{- range $c := $f.campos }}
+                {{- $id := printf "d-%s" $c.nombre }}
+                {{- $req := cond (eq $c.obligatorio true) " required" "" }}
+                {{- if eq $c.tipo "checkbox" }}
+                <div class="dform__check"><input id="{{ $id }}" name="{{ $c.nombre }}" type="checkbox"{{ $req | safeHTMLAttr }}><label for="{{ $id }}">{{ $c.etiqueta }}</label></div>
+                {{- else }}
+                <div class="cform__field{{ if $c.mitad }} cform__field--mitad{{ end }}">
+                  {{- if eq $c.tipo "file" }}
+                  <span class="dform__label" id="{{ $id }}-et">{{ $c.etiqueta }}</span>
+                  <div class="dform__file">
+                    <label class="dform__filebtn" for="{{ $id }}">{{ $c.boton }}</label>
+                    <input id="{{ $id }}" name="{{ $c.nombre }}" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" aria-labelledby="{{ $id }}-et"{{ with $c.ayuda }} aria-describedby="{{ $id }}-ay"{{ end }}>
+                    <span class="dform__filename" data-vacio="{{ $c.sin_archivo }}">{{ $c.sin_archivo }}</span>
+                  </div>
+                  {{- else }}
+                  <label for="{{ $id }}">{{ $c.etiqueta }}</label>
+                  {{- if eq $c.tipo "textarea" }}
+                  <textarea id="{{ $id }}" name="{{ $c.nombre }}" rows="4"{{ with $c.maximo }} maxlength="{{ . }}"{{ end }}{{ with $c.ayuda }} aria-describedby="{{ $id }}-ay"{{ end }}{{ $req | safeHTMLAttr }}></textarea>
+                  {{- else if eq $c.tipo "select" }}
+                  <select id="{{ $id }}" name="{{ $c.nombre }}"{{ $req | safeHTMLAttr }}>
+                    <option value="">{{ $c.vacio }}</option>
+                    {{- range $c.opciones }}<option>{{ . }}</option>{{ end }}
+                  </select>
+                  {{- else }}
+                  <input id="{{ $id }}" name="{{ $c.nombre }}" type="{{ $c.tipo }}"{{ with $c.autocompletar }} autocomplete="{{ . }}"{{ end }}{{ with $c.ayuda }} aria-describedby="{{ $id }}-ay"{{ end }}{{ $req | safeHTMLAttr }}>
+                  {{- end }}
+                  {{- end }}
+                  {{- with $c.ayuda }}<small id="{{ $id }}-ay">{{ . }}</small>{{ end }}
+                </div>
+                {{- end }}
+              {{- end }}
+              </div>
+              <div class="cform__trap" aria-hidden="true"><label for="d-web">Web</label><input id="d-web" name="web" type="text" tabindex="-1" autocomplete="off"></div>
+              <button class="cform__send" type="submit">{{ $f.boton }}</button>
+              <p class="cform__status" role="status" aria-live="polite"></p>
+            </form>
+            <form class="dform__state dform__state--codigo" novalidate>
+              <h3 tabindex="-1">{{ $f.codigo.titulo }}</h3>
+              <p class="dform__texto" data-plantilla="{{ $f.codigo.texto }}"></p>
+              <div class="cform__field"><label for="d-codigo">{{ $f.codigo.etiqueta }}</label><input class="dform__code" id="d-codigo" name="codigo" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="12" required></div>
+              <button class="cform__send" type="submit">{{ $f.codigo.boton }}</button>
+              <button class="dform__again" type="button">{{ $f.codigo.reenviar }}</button>
+              <p class="cform__status" role="status" aria-live="polite"></p>
+            </form>
+            <div class="dform__state dform__state--enviado">
+              <h3 tabindex="-1">{{ $f.enviado.titulo }}</h3>
+              <p class="dform__texto" data-plantilla="{{ $f.enviado.texto }}"></p>
+            </div>
+          </div>
+          <p class="cform__aviso">{{ $f.aviso | $.RenderString }}</p>
+        </div>
+        <aside class="card bleed difusion__aside" aria-labelledby="bform-title">
+          <h2 class="difusion__asidehead" id="bform-title">{{ $b.titulo }}</h2>
+          <form class="cform bform" id="bform" data-accion="{{ $accion }}" data-enviando="{{ $b.enviando }}" data-enviado="{{ $b.enviado }}" data-confirmado="{{ $b.confirmado }}" data-error="{{ $b.error }}" novalidate>
+            <p>{{ $b.texto }}</p>
+            <div class="cform__field"><label for="b-correo">{{ $b.etiqueta }}</label><input id="b-correo" name="correo" type="email" autocomplete="email" required></div>
+            <div class="cform__trap" aria-hidden="true"><label for="b-web">Web</label><input id="b-web" name="web" type="text" tabindex="-1" autocomplete="off"></div>
+            <button class="cform__send" type="submit">{{ $b.boton }}</button>
+            <p class="cform__status" role="status" aria-live="polite"></p>
+          </form>
+          <p class="cform__aviso">{{ $b.aviso }}</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+{{ end }}
+{{ define "scripts" }}
+{{- $js := resources.Get "js/difusion.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{ end }}

@@ -1,0 +1,132 @@
+# Difusión page: the dissemination form and the newsletter box. The form posts to the association's
+# Apps Script web app (accion); while accion is empty the page shows the error line on submit.
+accion: 'https://script.google.com/macros/s/AKfycbwAAazt6s2o9_XAqNgSGHrrixPimVbBUVl0S3CEu-fK4TN43wKPKShaFW-6QTbCqOCFpg/exec'
+entradilla: '¿Quieres que la AJL difunda un congreso, un curso, una convocatoria o una oferta de empleo? Envíanos la información: la Junta Directiva preparará su difusión en nuestras redes sociales y, si encaja, en el boletín.'
+formulario:
+  titulo: Envíanos tu anuncio
+  campos:
+  - nombre: nombre
+    etiqueta: Nombre y apellidos
+    tipo: text
+    obligatorio: true
+    mitad: true
+    autocompletar: name
+  - nombre: correo
+    etiqueta: Correo electrónico
+    tipo: email
+    obligatorio: true
+    mitad: true
+    autocompletar: email
+    ayuda: Te enviaremos un código para confirmarlo.
+  - nombre: institucion
+    etiqueta: Institución u organización (opcional)
+    tipo: text
+    autocompletar: organization
+  - nombre: tipo
+    etiqueta: Tipo de anuncio
+    tipo: select
+    obligatorio: true
+    vacio: Elige una opción
+    opciones:
+    - Congreso o jornada
+    - Call for papers
+    - Seminario, curso o taller
+    - Empleo o beca
+    - Premio o ayuda
+    - Publicación
+    - Otro
+  - nombre: titulo
+    etiqueta: Título
+    tipo: text
+    obligatorio: true
+  - nombre: plazo
+    etiqueta: Fecha límite (opcional)
+    tipo: date
+    mitad: true
+    ayuda: Plazo de inscripción, de envío de propuestas o de solicitud.
+  - nombre: fechas
+    etiqueta: Fechas de celebración (opcional)
+    tipo: text
+    mitad: true
+  - nombre: enlace
+    etiqueta: Enlace
+    tipo: url
+    obligatorio: true
+    ayuda: Página web de la convocatoria o del evento.
+  - nombre: descripcion
+    etiqueta: Descripción breve (opcional)
+    tipo: textarea
+    maximo: 600
+    ayuda: Hasta 600 caracteres.
+  - nombre: archivo
+    etiqueta: Cartel o documento (opcional)
+    tipo: file
+    boton: Elegir archivo
+    sin_archivo: Ningún archivo elegido
+    ayuda: PDF, JPG o PNG; hasta 10 MB.
+  - nombre: autoriza
+    etiqueta: Autorizo a la Asociación de Jóvenes Lingüistas a difundir esta información en sus redes sociales y en su boletín.
+    tipo: checkbox
+    obligatorio: true
+  - nombre: boletin
+    etiqueta: Quiero recibir el boletín de la AJL.
+    tipo: checkbox
+  boton: Enviar
+  enviando: Enviando…
+  codigo:
+    titulo: Revisa tu correo
+    texto: 'Hemos enviado un código de seis cifras a {correo}. Escríbelo aquí para confirmar el envío; caduca en 15 minutos.'
+    etiqueta: Código
+    boton: Confirmar
+    reenviar: Volver a enviar el código
+    reenviado: Te hemos enviado un código nuevo.
+  enviado:
+    titulo: Propuesta recibida
+    texto: 'Gracias. La Junta Directiva la revisará antes de difundirla. Si necesita algo más, te escribirá a {correo}.'
+  errores:
+    codigo: El código no es correcto. Revísalo o pide uno nuevo.
+    caducado: El código ha caducado. Pide uno nuevo.
+    limite: Has pedido demasiados códigos. Espera unos minutos y vuelve a intentarlo.
+    archivo: El archivo debe ser PDF, JPG o PNG y ocupar como máximo 10 MB.
+    general: No se ha podido enviar. Escribe a asociacionjoveneslinguistas@gmail.com.
+  aviso: La Asociación de Jóvenes Lingüistas trata estos datos para valorar y difundir tu propuesta. Se guardan en Google Drive durante un año y no se ceden a terceros. Si marcas la casilla del boletín, tu dirección se guarda también en Brevo, el servicio con el que lo enviamos. Para consultarlos, rectificarlos o pedir que se supriman, escribe a [asociacionjoveneslinguistas@gmail.com](mailto:asociacionjoveneslinguistas@gmail.com).
+boletin:
+  titulo: Boletín
+  texto: Recibe en tu correo las convocatorias, los cursos y los congresos que difundimos.
+  etiqueta: Correo electrónico
+  boton: Suscribirme
+  enviando: Enviando…
+  enviado: Te hemos enviado un correo para confirmar la suscripción.
+  confirmado: Suscripción confirmada. Recibirás el próximo boletín en tu correo.
+  error: No se ha podido completar la suscripción. Escribe a asociacionjoveneslinguistas@gmail.com.
+  aviso: Te enviaremos un correo para confirmar la suscripción. Guardamos tu dirección en Brevo, el servicio con el que enviamos el boletín. Puedes darte de baja desde cualquier boletín.
+# Page /difusion/decision/, opened by the «Aceptar» and «Descartar» buttons of the board notification.
+# {titulo}, {correo}, {estado}, {por} and {el} are filled in by the page.
+decision:
+  cargando: Cargando la propuesta…
+  aceptar:
+    titulo: Aceptar la propuesta
+    texto: Vas a aceptar «{titulo}». La hoja registrará tu dirección y la fecha.
+  descartar:
+    titulo: Descartar la propuesta
+    texto: Vas a descartar «{titulo}». La hoja registrará tu dirección y la fecha.
+  boton: Confirmar
+  volver: Volver sin cambios
+  guardando: Guardando…
+  aceptada:
+    titulo: Propuesta aceptada
+    texto: La hoja marca «{titulo}» como aceptada. Hemos avisado a {correo}.
+  descartada:
+    titulo: Propuesta descartada
+    texto: La hoja marca «{titulo}» como descartada. No se avisa a quien la envió.
+  ya:
+    titulo: Alguien ya ha tomado una decisión sobre esta propuesta
+    texto: «{titulo}» ya está marcada como {estado}.
+    detalle: 'Decidió {por} el {el}.'
+  no_valido:
+    titulo: Enlace no válido
+    texto: Este enlace no corresponde a ninguna propuesta. Usa los botones del correo de aviso.
+  no_encontrada:
+    titulo: Propuesta no encontrada
+    texto: La fila de esta propuesta ya no está en la hoja.
+  error: No se ha podido guardar la decisión. Vuelve a intentarlo o cámbiala en la hoja.

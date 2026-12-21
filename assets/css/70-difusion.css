@@ -1,0 +1,113 @@
+/* Difusión: dissemination form (two steps) and the newsletter box beside it from 60rem. */
+.difusion__lead { max-width: var(--measure); margin-bottom: var(--space-lg); }
+.difusion__grid { display: grid; gap: var(--space-xl); align-items: start; }
+@media (min-width: 60rem) {
+  .difusion__grid { grid-template-columns: minmax(0, 46rem) minmax(16rem, 1fr); }
+  .difusion__aside { position: sticky; top: 6.5rem; }
+}
+.difusion__aside { display: grid; gap: var(--space-md); }
+.difusion__asidehead {
+  overflow-wrap: anywhere;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--text-lg);
+  line-height: var(--leading-head);
+  color: var(--color-heading);
+}
+
+.dform__fields { display: grid; gap: var(--space-md); }
+@media (min-width: 40rem) {
+  .dform__fields { grid-template-columns: 1fr 1fr; }
+  .dform__fields > * { grid-column: 1 / -1; }
+  .dform__fields > .cform__field--mitad { grid-column: auto; }
+}
+.dform .cform__field { align-content: start; }
+.dform .cform__field small { color: var(--color-ink); font-size: var(--text-sm); }
+.dform__label { color: var(--color-heading); font-size: var(--text-sm); font-weight: 600; line-height: var(--leading-head); }
+.dform select {
+  width: 100%;
+  min-height: var(--hit);
+  padding: var(--space-xs) var(--space-sm);
+  border: var(--rule-hair) solid var(--color-heading);
+  border-radius: var(--radius-block);
+  background: var(--color-panel);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+}
+.dform select:focus-visible { outline: var(--ring) solid var(--color-focus); outline-offset: var(--ring-offset); }
+.dform textarea { min-height: 7rem; }
+
+.dform__file { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); }
+.dform__file input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.dform__filebtn {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--hit);
+  padding: 0 var(--space-lg);
+  border: var(--rule-hair) solid var(--color-heading);
+  border-radius: var(--radius-pill);
+  background: var(--color-panel);
+  color: var(--color-heading);
+  font-size: var(--text-base);
+  font-weight: 600;
+  cursor: pointer;
+}
+.dform__file input:focus-visible + .dform__filename,
+.dform__file:focus-within .dform__filebtn { outline: var(--ring) solid var(--color-focus); outline-offset: var(--ring-offset); }
+.dform__filename { font-size: var(--text-sm); overflow-wrap: anywhere; }
+
+.dform__check { display: grid; grid-template-columns: auto 1fr; gap: var(--space-xs); align-items: start; }
+.dform__check input { width: 1.25rem; height: 1.25rem; min-height: 0; margin: 0.1rem 0 0; padding: 0; accent-color: var(--color-heading); }
+.dform__check label { font-weight: 500; color: var(--color-ink); }
+
+.dform__state { display: none; }
+.dform[data-estado="formulario"] .dform__state--formulario,
+.dform[data-estado="codigo"] .dform__state--codigo,
+.dform[data-estado="enviado"] .dform__state--enviado { display: grid; gap: var(--space-md); }
+.dform__state h3 {
+  overflow-wrap: anywhere;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--text-lg);
+  line-height: var(--leading-head);
+  color: var(--color-heading);
+}
+.dform__state h3:focus { outline: none; }
+.dform__texto { overflow-wrap: anywhere; }
+.dform .dform__code { max-width: 12rem; font-size: var(--text-lg); letter-spacing: 0.3em; text-align: center; }
+.dform__again {
+  justify-self: start;
+  min-height: var(--hit-fine);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-accent);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dform__filebtn:hover { background: var(--color-page); }
+  .dform__again:hover { color: var(--color-heading); }
+}
+
+/* Decision page (/difusion/decision/): the board's Aceptar/Descartar step. */
+.ddec { display: grid; gap: var(--space-md); max-width: 46rem; }
+.ddec__title {
+  overflow-wrap: anywhere;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--text-lg);
+  line-height: var(--leading-head);
+  color: var(--color-heading);
+}
+.ddec__title:focus { outline: none; }
+.ddec__texto, .ddec__detalle { overflow-wrap: anywhere; }
+.ddec__texto:empty, .ddec__detalle:empty { display: none; }
+.ddec__acciones { display: none; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-lg); }
+.ddec[data-estado="confirmar"] .ddec__acciones { display: flex; }
+.ddec__volver { color: var(--color-accent); font-weight: 600; text-decoration: none; }
+@media (hover: hover) and (pointer: fine) { .ddec__volver:hover { color: var(--color-heading); } }

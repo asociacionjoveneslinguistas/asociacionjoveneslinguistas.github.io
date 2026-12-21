@@ -1,4 +1,4 @@
-# «Menú» and the footer site map: 15 entries and 10 sub-entries (design.md). Links are site paths or external URLs.
+# «Menú» and the footer site map: 16 entries and 10 sub-entries (design.md; Difusión added 25 Nov 2026 before Contacto). Links are site paths or external URLs.
 entradas:
 - titulo: La Asociación
   enlace: /la-asociacion/
@@ -56,5 +56,7 @@ entradas:
   enlace: https://redlingca.wordpress.com/
 - titulo: Hazte socio
   enlace: /hazte-socio/
+- titulo: Difusión
+  enlace: /difusion/
 - titulo: Contacto
   enlace: /contacto/

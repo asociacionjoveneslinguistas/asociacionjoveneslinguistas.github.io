@@ -1,0 +1,31 @@
+{{ define "main" }}
+  {{- $d := hugo.Data.difusion }}
+  {{- $k := $d.decision }}
+  {{- $accion := site.Params.difusionaccion | default $d.accion }}
+  <section class="sec sec--page cformsec" aria-labelledby="ddec-title">
+    <div class="wrap">
+      <div class="card bleed cform__card ddec" id="ddec" data-accion="{{ $accion }}" data-estado="cargando"
+        data-aceptar-titulo="{{ $k.aceptar.titulo }}" data-aceptar-texto="{{ $k.aceptar.texto }}"
+        data-descartar-titulo="{{ $k.descartar.titulo }}" data-descartar-texto="{{ $k.descartar.texto }}"
+        data-aceptada-titulo="{{ $k.aceptada.titulo }}" data-aceptada-texto="{{ $k.aceptada.texto }}"
+        data-descartada-titulo="{{ $k.descartada.titulo }}" data-descartada-texto="{{ $k.descartada.texto }}"
+        data-ya-titulo="{{ $k.ya.titulo }}" data-ya-texto="{{ $k.ya.texto }}" data-ya-detalle="{{ $k.ya.detalle }}"
+        data-enlace-titulo="{{ $k.no_valido.titulo }}" data-enlace-texto="{{ $k.no_valido.texto }}"
+        data-fila-titulo="{{ $k.no_encontrada.titulo }}" data-fila-texto="{{ $k.no_encontrada.texto }}"
+        data-error="{{ $k.error }}" data-guardando="{{ $k.guardando }}">
+        <h2 class="ddec__title" id="ddec-title" tabindex="-1">{{ $k.cargando }}</h2>
+        <p class="ddec__texto"></p>
+        <p class="ddec__detalle"></p>
+        <div class="ddec__acciones">
+          <button class="cform__send ddec__ok" type="button">{{ $k.boton }}</button>
+          <a class="ddec__volver" href="{{ "/" | relURL }}">{{ $k.volver }}</a>
+        </div>
+        <p class="cform__status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+{{ end }}
+{{ define "scripts" }}
+{{- $js := resources.Get "js/difusion.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{ end }}
