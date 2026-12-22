@@ -2,7 +2,7 @@
 title: Garbiñe Almanza Gutiérrez
 slug: garbine-almanza-gutierrez
 cargo: Vocal | Maquetación
-correo: garbine.almanza@ehu.eus
+correo: garbinealmanzagutierrez@gmail.com
 orcid: 0009-0002-0471-8987
 retrato: /imagenes/junta/garbine-almanza-gutierrez.jpg
 biodata: /wp-content/uploads/2025/12/biodata_garbine_2526.pdf
