@@ -58,7 +58,7 @@ content:
           - name: congreso
             label: Página del próximo congreso (ruta)
             type: string
-            description: Por ejemplo /xxxiv-congreso-santiago-2024/. Se muestran su título y su texto.
+            description: Por ejemplo /congreso-malaga-2027/. Se muestran su título y su texto.
           - name: socio
             label: Bloque «Hazte socio»
             type: object
@@ -93,7 +93,7 @@ content:
     path: content
     format: yaml-frontmatter
     subfolders: false
-    exclude: [_index.md, _index.ca.md, _index.gl.md, _index.eu.md, _index.en.md, estatutos.md, convenio-ajl-sel.md, congresos-anteriores.md, premios-ajl.md, ayudas-economicas.md, publicaciones.md, socios-fundadores.md, contacto.md]
+    exclude: [_index.md, _index.ca.md, _index.gl.md, _index.eu.md, _index.en.md, estatutos.md, convenio-ajl-sel.md, congresos-anteriores.md, premios-ajl.md, ayudas-economicas.md, congreso-malaga-2027.md, publicaciones.md, socios-fundadores.md, contacto.md]
     view:
       fields: [title]
       primary: title
@@ -102,6 +102,9 @@ content:
         label: Título
         type: string
         required: true
+      - name: estado
+        label: Estado, bajo el título (por ejemplo «Convocatoria de 2026 cerrada»; vacío mientras esté abierta)
+        type: string
       - name: llamada
         label: Frase destacada (solo en las páginas de bienvenida en otras lenguas)
         type: string
@@ -133,6 +136,9 @@ content:
       - name: inicio
         label: Fecha de la primera sesión (ordena la página Seminarios AJL)
         type: date
+      - name: estado
+        label: Estado, bajo el título (por ejemplo «Ciclo finalizado»). Al rellenarlo se ocultan los enlaces de inscripción
+        type: string
       - name: inscripcion
         label: Enlace de inscripción para todo el ciclo (opcional)
         type: object
@@ -273,6 +279,12 @@ content:
       - name: title
         label: Título
         type: string
+      - name: estado
+        label: Estado, bajo el título (por ejemplo «Convocatoria de 2026 cerrada»; vacío mientras esté abierta)
+        type: string
+      - name: descripcion
+        label: Descripción para buscadores y redes (opcional; si falta, se usa la entradilla o el primer párrafo)
+        type: text
       - name: entradilla
         label: Entradilla (frase inicial destacada)
         type: text
@@ -295,6 +307,9 @@ content:
                 label: Valores (admite **negrita**)
                 type: string
                 list: true
+      - name: detalle
+        label: Texto adicional, solo en la página (la portada muestra solo el texto principal; opcional)
+        type: text
       - name: destacado
         label: Resolución destacada al final del texto (opcional)
         type: text
@@ -337,6 +352,10 @@ content:
             label: Resoluciones
             component: documento
             list: true
+      - name: aliases
+        type: string
+        list: true
+        hidden: true
       - name: layout
         type: string
         hidden: true
@@ -348,6 +367,13 @@ content:
     label: Ayudas económicas
     type: file
     path: content/ayudas-economicas.md
+    format: yaml-frontmatter
+    fields: *convocatoria
+
+  - name: proximo_congreso
+    label: Próximo congreso (página)
+    type: file
+    path: content/congreso-malaga-2027.md
     format: yaml-frontmatter
     fields: *convocatoria
 

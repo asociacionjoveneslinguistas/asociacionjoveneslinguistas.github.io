@@ -11,6 +11,7 @@ sesiones:
   ponentes: '**Adrián Cabedo Nebot** (UV)'
   titulo: 'Análisis estadístico de datos lingüísticos: ¿por dónde empezar?'
   inscripcion: https://docs.google.com/forms/d/e/1FAIpQLSf1Ol1tfW2foiqtxbKzrKEGOUkxZeDuSsMyiPdwyS4icK1gtA/viewform
+estado: Ciclo finalizado
 ---
 La inscripción para los seminarios está **abierta hasta** el próximo día **30 de mayo** de 2024 para el primer seminario y hasta el día **7 de junio** de 2024 para el segundo seminario. ¡Acompáñanos!
 

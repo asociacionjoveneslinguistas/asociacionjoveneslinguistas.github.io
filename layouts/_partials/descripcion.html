@@ -1,0 +1,8 @@
+{{- /* Description of a page for search engines and link previews, in the page's own words: «descripcion», the lead, the sessions or the first paragraph with text; the home page's first paragraph when the page has no text. Returns plain text. */ -}}
+{{- $t := .Params.descripcion | default .Params.entradilla | default "" -}}
+{{- if and (not $t) (eq .Layout "difusion") }}{{ $t = hugo.Data.difusion.entradilla }}{{ end -}}
+{{- if not $t }}{{ with .Params.sesiones }}{{ if gt (len .) 1 }}{{ $s := slice }}{{ range . }}{{ $s = $s | append .titulo }}{{ end }}{{ $t = delimit $s ". " }}{{ end }}{{ end }}{{ end -}}
+{{- if not $t }}{{ range findRE `(?s)<p>.*?</p>` .Content }}{{ if and (not $t) (gt (len (plainify . | strings.TrimSpace)) 40) }}{{ $t = . }}{{ end }}{{ end }}{{ end -}}
+{{- if not $t }}{{ with site.Home }}{{ range findRE `(?s)<p>.*?</p>` .Content 1 }}{{ $t = . }}{{ end }}{{ end }}{{ end -}}
+{{- $t = $t | markdownify | plainify | htmlUnescape | strings.TrimSpace | replaceRE `\s+` " " | replaceRE `([?!.])\. ` "$1 " -}}
+{{- return ($t | truncate 200 "…" | htmlUnescape) -}}

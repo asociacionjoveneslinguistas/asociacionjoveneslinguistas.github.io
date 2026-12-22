@@ -1,0 +1,16 @@
+{{- /* Description and link preview (Open Graph): one image for the whole site, title and text of each page. */ -}}
+{{- $d := partial "descripcion.html" . }}
+{{- $img := "imagenes/previsualizacion-ajl.png" }}
+{{- $locale := index (dict "es" "es_ES" "ca" "ca_ES" "gl" "gl_ES" "eu" "eu_ES" "en" "en_GB") .Language.Lang }}
+<meta name="description" content="{{ $d }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:locale" content="{{ $locale }}">
+<meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}">
+<meta property="og:description" content="{{ $d }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ $img | absURL }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ site.Title }}">
+<meta name="twitter:card" content="summary_large_image">

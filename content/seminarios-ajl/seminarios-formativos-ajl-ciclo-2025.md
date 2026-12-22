@@ -14,6 +14,7 @@ sesiones:
   ponentes: '**Susana Quicios Molina** (UAM)'
   titulo: 'Evaluación académica en humanidades: qué exige Aneca y cómo prepararse'
   inscripcion: https://docs.google.com/forms/d/e/1FAIpQLSdiUWxGVon3VokwKhpnOuQom7rF-0z8ezRAFRFyToFTQdxmDg/viewform
+estado: Ciclo finalizado
 ---
 La inscripción para los seminarios está **abierta hasta** el próximo día **5 de mayo** de 2025 **a las 12:00h** para el primer seminario, hasta el día **29 de mayo** de 2025 **a las 12:00h** para el segundo seminario, y hasta el día **29 de junio** de 2025 a las 12:00h para el tercero. ¡Acompáñanos!
 

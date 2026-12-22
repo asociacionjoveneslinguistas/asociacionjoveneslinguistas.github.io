@@ -772,6 +772,8 @@ svg { display: block; }
   padding-inline-start: var(--space-xl);
   font-weight: 400;
 }
+.cmdk__opt.has-frag { display: grid; gap: var(--space-3xs); padding-block: var(--space-xs); white-space: normal; }
+.cmdk__frag { color: var(--color-ink); font-weight: 400; line-height: 1.4; overflow-wrap: anywhere; }
 .cmdk__opt b { font-weight: 700; }
 .cmdk__opt.is-sub b { font-weight: 700; }
 .cmdk__empty {

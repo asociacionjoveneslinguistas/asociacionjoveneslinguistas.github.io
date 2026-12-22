@@ -15,6 +15,7 @@ sesiones:
 - fecha: Jueves 4 de junio de 2026 | 17:00 (CEST)
   ponentes: '**Paula Albitre Lamata** (UCM) y **José García Pérez** (UCO)'
   titulo: 'El análisis pragmático: definición y aplicaciones'
+estado: Ciclo finalizado
 ---
 La inscripción para los seminarios está **abierta hasta 48 horas antes** de cada seminario. Los seminarios son 100% virtuales y gratuitos para todas las personas socias y se enviarán certificados de asistencia. ¡Acompáñanos!
 

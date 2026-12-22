@@ -3,7 +3,7 @@ title: ¡Bienvenidos a la web de la AJL!
 translationKey: bienvenida
 llamada: ¡Anímate y ven!
 destacados:
-  congreso: /xxxiv-congreso-santiago-2024/
+  congreso: /congreso-malaga-2027/
   socio:
     pagina: /hazte-socio/
     texto: ¿Cómo puedes hacerte socio de la Asociación de Jóvenes Lingüistas?

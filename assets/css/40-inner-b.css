@@ -415,3 +415,7 @@ figure { margin: 0; }
   .row .cite { font-size: var(--text-base); }
   .row:nth-last-child(2) { border-bottom: var(--rule-hair) solid var(--color-hairline); }
 }
+
+/* Links inside the summary panel (tint): heading colour and weight, no underline */
+.fact dd a { border-radius: var(--space-3xs); color: var(--color-heading); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+@media (hover: hover) and (pointer: fine) { .fact dd a:hover { color: var(--color-ink); } }

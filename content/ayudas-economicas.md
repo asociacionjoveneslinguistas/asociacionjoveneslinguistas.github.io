@@ -25,6 +25,8 @@ documentos:
   archivo: /wp-content/uploads/2026/07/resolucion-ayudas-ajl-2026.pdf
 - nombre: Formulario de solicitud
   archivo: /wp-content/uploads/2026/06/formulario_solicitud_ayudas_2026-1.docx
+estado: Convocatoria de 2026 cerrada
+descripcion: Ayudas económicas para la participación en el XL Congreso Internacional de la Asociación de Jóvenes Lingüistas (Salamanca, 2026).
 ---
 **RESOLUCIÓN: AYUDAS CONCEDIDAS**
 

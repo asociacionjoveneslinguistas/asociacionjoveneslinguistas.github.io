@@ -312,3 +312,6 @@ a.dock__brand:active { transform: translateY(1px); }
 .textLayer ::selection { background: var(--color-select); color: transparent; }
 .textLayer br::selection { background: transparent; }
 .textLayer .endOfContent { display: block; position: absolute; inset: 100% 0 0; z-index: 0; cursor: default; user-select: none; }
+
+/* State of a call, under the page title («estado» in the front matter) */
+.band__estado { margin-top: calc(-1 * var(--space-xs)); color: var(--color-heading); font-size: var(--text-lg); font-weight: 600; line-height: var(--leading-head); }

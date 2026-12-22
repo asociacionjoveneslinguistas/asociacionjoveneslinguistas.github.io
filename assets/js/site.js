@@ -115,13 +115,52 @@
       opts[i].scrollIntoView({ block: "nearest" });
     } else input.removeAttribute("aria-activedescendant");
   };
+  const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  // Full text: the index is fetched when the search box first opens.
+  let index = null;
+  const path = (h) => new URL(h, location.href).pathname;
+  const load = () => {
+    if (index) return;
+    index = [];
+    fetch(dlg.dataset.indice).then((r) => r.json()).then((d) => {
+      index = d.map((e) => ({ title: e.t.normalize("NFC"), href: e.u, lang: e.l === "es" ? "" : e.l, text: e.x.normalize("NFC"), nt: norm(e.t), nx: norm(e.x) }));
+      if (dlg.open) render();
+    }).catch(() => { index = null; });
+  };
+  // Position of a match at the start of a word, or -1.
+  const at = (t, q) => {
+    for (let i = t.indexOf(q); i >= 0; i = t.indexOf(q, i + 1)) if (!i || !/[a-z0-9]/.test(t[i - 1])) return i;
+    return -1;
+  };
+  const fragment = (e, q, words) => {
+    const w = [q, ...words].find((t) => at(e.nx, t) >= 0) || q;
+    let i = at(e.nx, w);
+    if (i < 0) i = e.nx.indexOf(w);
+    if (i < 0) return "";
+    const n = w.length;
+    let a = Math.max(0, i - 40), z = Math.min(e.text.length, i + n + 70);
+    if (a > 0) a = Math.min(i, e.text.indexOf(" ", a) + 1);
+    if (z < e.text.length) z = Math.max(i + n, e.text.lastIndexOf(" ", z));
+    return (a > 0 ? "… " : "") + esc(e.text.slice(a, i)) + "<b>" + esc(e.text.slice(i, i + n)) + "</b>" + esc(e.text.slice(i + n, z)) + (z < e.text.length ? " …" : "");
+  };
+  // Order: whole phrase in the title, in the text, every word somewhere, then matches inside a word; more occurrences first.
+  const search = (q, listed) => {
+    if (q.length < 2 || !index) return [];
+    const words = q.split(/\s+/);
+    return index.map((e) => {
+      const rank = at(e.nt, q) >= 0 ? 0 : at(e.nx, q) >= 0 ? 1 : words.every((w) => at(e.nt, w) >= 0 || at(e.nx, w) >= 0) ? 2 : e.nt.includes(q) || e.nx.includes(q) ? 3 : 4;
+      return { e, rank, n: e.nx.split(q).length };
+    }).filter((r) => r.rank < 4 && !listed.has(path(r.e.href))).sort((x, y) => x.rank - y.rank || y.n - x.n).slice(0, 10)
+      .map(({ e, rank }) => ({ title: e.title, href: e.href, lang: e.lang, frag: rank ? fragment(e, q, words) : "" }));
+  };
   const render = () => {
     const q = norm(input.value.trim());
     const hit = (p) => !q || norm(p.title).includes(q);
     shown = pages.filter((p) => p.sub ? (hit(p) || hit(p.parent)) : (hit(p) || p.kids.some(hit)));
-    list.innerHTML = shown.map((p, n) => `<li class="cmdk__opt${p.sub ? " is-sub" : ""}" id="cmdk-opt-${n}" role="option" aria-selected="false"${p.lang ? ` lang="${p.lang}"` : ""}><span>${mark(p.title, q)}</span>${/^https?:/.test(p.href) ? ext : ""}</li>`).join("");
+    shown = shown.concat(search(q, new Set(shown.map((p) => path(p.href)))));
+    list.innerHTML = shown.map((p, n) => `<li class="cmdk__opt${p.sub ? " is-sub" : ""}${p.frag ? " has-frag" : ""}" id="cmdk-opt-${n}" role="option" aria-selected="false"${p.lang ? ` lang="${p.lang}"` : ""}><span>${mark(p.title, q)}</span>${p.frag ? `<span class="cmdk__frag">${p.frag}</span>` : ""}${/^https?:/.test(p.href) ? ext : ""}</li>`).join("");
     setActive(shown.length ? 0 : -1);
-    empty.textContent = shown.length ? "" : "No se han encontrado resultados.";
+    empty.textContent = shown.length || (index && !index.length) ? "" : "No se han encontrado resultados.";
   };
   const go = (i) => {
     const p = shown[i];
@@ -133,6 +172,7 @@
   const openDlg = (first) => {
     if (dlg.open) return;
     opener = document.activeElement;
+    load();
     input.value = first || "";
     render();
     root.classList.add("is-locked");

@@ -9,6 +9,9 @@
 {{- end }}
 <script>document.documentElement.className = "js";</script>
 <link rel="canonical" href="{{ .Permalink }}">
+{{- if ne .Kind "404" }}
+{{ partial "previsualizacion.html" . }}
+{{- end }}
 {{- if gt (len .AllTranslations) 1 }}{{ range .AllTranslations }}
 <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
 {{- end }}{{ end }}

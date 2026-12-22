@@ -1,5 +1,6 @@
 ---
 title: Sorteo AJL
+estado: Convocatoria de 2026 cerrada
 ---
 Desde la Asociación de Jóvenes Lingüistas ponemos en marcha un **sorteo** cada año para todos nuestros participantes de nuestro congreso. En esta ocasión, este tendrá lugar durante la 40. ª edición, en la ciudad de Salamanca (7-9 de octubre de 2026). En él, los participantes podrán conseguir el reintegro de hasta **50€** por la compra de un libro relevante para su investigación.
 

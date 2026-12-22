@@ -1,0 +1,11 @@
+{{- /* Search index: one JSON file for every language, fetched when the search box opens. t: title, u: address, l: language, x: text. */ -}}
+{{- $i := slice -}}
+{{- range hugo.Sites -}}
+  {{- range where .Pages "Kind" "in" (slice "home" "section" "page") -}}
+    {{- if and (not .Params.noindex) .Permalink -}}
+      {{- $x := partial "buscador-texto.html" . -}}
+      {{- if $x }}{{ $i = $i | append (dict "t" (cond .IsHome .Site.Title .Title) "u" .RelPermalink "l" .Language.Lang "x" $x) }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return ($i | jsonify | resources.FromString "buscador.json" | fingerprint) -}}

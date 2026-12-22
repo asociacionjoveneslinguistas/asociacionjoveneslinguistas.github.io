@@ -64,6 +64,7 @@ resoluciones:
     archivo: /wp-content/uploads/2025/07/resolucion-iv-premio-ajl-1.pdf
   - nombre: Resolución V Edición Premios AJL
     archivo: /wp-content/uploads/2026/07/resolucion-v-premio-ajl.pdf
+estado: Convocatoria de 2026 cerrada
 ---
 En cada convocatoria se concederá un único premio que consistirá en una ayuda económica de **500 euros** y una **invitación como** **conferenciante** en el siguiente Congreso Internacional de la Asociación de Jóvenes Lingüistas.
 

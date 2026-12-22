@@ -16,10 +16,11 @@ Los documentos (PDF, Word) se suben en «Documentos» y las imágenes en «Imág
 | Contenido | Formulario en Pages CMS | Archivo |
 | --- | --- | --- |
 | Portada | Portada | `content/_index.md` |
-| Páginas de texto (La Asociación, Sorteo AJL, Hazte socio, Convenio, Estudios Interlingüísticos, XLI Congreso Málaga 2027, páginas en otras lenguas) | Páginas | `content/*.md` |
+| Páginas de texto (La Asociación, Sorteo AJL, Hazte socio, Convenio, Estudios Interlingüísticos, páginas en otras lenguas) | Páginas | `content/*.md` |
 | Seminarios AJL y sus ciclos | Seminarios AJL | `content/seminarios-ajl/` |
 | Estatutos (texto y PDF del lector) | Estatutos | `content/estatutos.md` |
 | Premios AJL y Ayudas económicas | Premios AJL, Ayudas económicas | `content/premios-ajl.md`, `content/ayudas-economicas.md` |
+| Próximo congreso: texto, recuadro de datos y documentos | Próximo congreso (página) | `content/congreso-malaga-2027.md` |
 | Congreso anual: texto y documentos de candidatura | Congreso anual | `content/congresos-anteriores.md` |
 | Congresos (las 41 ediciones, el mapa y las portadas) | Congresos | `data/congresos/` |
 | Ciudades del mapa | Sedes del mapa | `data/sedes.yaml` |
@@ -34,6 +35,14 @@ Los documentos (PDF, Word) se suben en «Documentos» y las imágenes en «Imág
 | Imágenes | (Imágenes) | `static/imagenes/` |
 
 Los documentos de la web anterior conservan su dirección (`/wp-content/uploads/año/mes/archivo`), de modo que los enlaces antiguos siguen funcionando cuando el dominio apunte a esta web.
+
+## Cerrar una convocatoria
+
+En Premios AJL, Ayudas económicas, Sorteo AJL y cada ciclo de seminarios hay un campo «Estado». Lo que se escribe en él (por ejemplo «Convocatoria de 2026 cerrada» o «Ciclo finalizado») aparece bajo el título de la página. En los seminarios oculta además los enlaces de inscripción. Al abrir una convocatoria nueva se deja vacío.
+
+## Buscador y vista previa de los enlaces
+
+El buscador recorre los títulos y los textos de todas las páginas; el índice se genera solo al publicar. La vista previa que muestran las redes al compartir un enlace usa el título de la página, su entradilla o su primer párrafo y una imagen común, `static/imagenes/previsualizacion-ajl.png`.
 
 ## Añadir un congreso
 

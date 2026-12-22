@@ -1,0 +1,25 @@
+{{- /* Searchable plain text of a page: its Markdown and the fields or data files its layout prints. */ -}}
+{{- $p := . -}}{{- $s := slice -}}
+{{- with .Params -}}
+  {{- $s = $s | append .estado .entradilla .cargo .curso .universidad .correo .llamada -}}
+  {{- with .resumen }}{{ $s = $s | append .titulo }}{{ range .datos }}{{ $s = $s | append .etiqueta .valores }}{{ end }}{{ end -}}
+  {{- range .sesiones }}{{ $s = $s | append .fecha .titulo .ponentes .nota }}{{ end -}}
+  {{- with .perfil }}{{ range $k, $v := . }}{{ if reflect.IsSlice $v }}{{ range $v }}{{ if not (reflect.IsMap .) }}{{ $s = $s | append (string .) }}{{ end }}{{ end }}{{ else if not (reflect.IsMap $v) }}{{ $s = $s | append (string $v) }}{{ end }}{{ end }}{{ end -}}
+{{- end -}}
+{{- $s = $s | append (.Content | plainify) -}}
+{{- with .Params -}}
+  {{- $s = $s | append .detalle .destacado -}}
+  {{- with .palmares }}{{ range .ediciones }}{{ $s = $s | append .edicion .tesis .autor .detalle }}{{ end }}{{ end -}}
+  {{- with .documento }}{{ $s = $s | append .titulo }}{{ end -}}
+  {{- range .documentos }}{{ $s = $s | append .nombre }}{{ end -}}
+  {{- with .resoluciones }}{{ range .enlaces }}{{ $s = $s | append .nombre }}{{ end }}{{ end -}}
+  {{- with .antiguos }}{{ $s = $s | append .titulo .nombres }}{{ end -}}
+{{- end -}}
+{{- if eq .Layout "publicaciones" }}{{ range hugo.Data.publicaciones }}{{ $s = $s | append (printf "%s (%v): %s. %s" .editores .anio .titulo .editorial) }}{{ end }}{{ end -}}
+{{- if eq .Layout "congreso" }}{{ range sort hugo.Data.congresos "edicion" "desc" }}{{ $s = $s | append (printf "%s, %s, %s%s" .nombre .universidad .fechas (cond (ne (.libro | default "") "") ". Libro de resúmenes" "")) }}{{ end }}{{ end -}}
+{{- if eq .Layout "junta" }}{{ range sort hugo.Data.juntas "curso" "desc" }}{{ $s = $s | append .curso }}{{ range .cargos }}{{ with .nombre }}{{ $s = $s | append . }}{{ end }}{{ end }}{{ end }}{{ end -}}
+{{- if eq .Layout "socios" }}{{ range sort hugo.Data.socios "orden" }}{{ $s = $s | append .nombre .cargo .institucion }}{{ end }}{{ end -}}
+{{- if eq .Layout "contacto" }}{{ with hugo.Data.sitio }}{{ $s = $s | append .direccion .correo.texto .instagram.texto .x.texto .bluesky.texto .formulario.titulo }}{{ end }}{{ end -}}
+{{- if eq .Layout "difusion" }}{{ with hugo.Data.difusion }}{{ $s = $s | append .formulario.titulo .entradilla .boletin.titulo .boletin.texto }}{{ end }}{{ end -}}
+{{- $o := slice }}{{ range $s }}{{ if reflect.IsSlice . }}{{ range . }}{{ with . }}{{ $o = $o | append (string .) }}{{ end }}{{ end }}{{ else }}{{ with . }}{{ $o = $o | append (string .) }}{{ end }}{{ end }}{{ end -}}
+{{- return (delimit $o " | " | markdownify | plainify | htmlUnescape | replaceRE `\s+` " " | replaceRE `([.:;?!…]) \| ` "$1 " | replaceRE ` \| ` ", " | strings.TrimSpace) -}}

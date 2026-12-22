@@ -17,6 +17,9 @@
       {{- end }}
       <div class="prose tpl__text">
         {{ .Content }}
+        {{- with .Params.detalle }}
+        {{ . | $.RenderString (dict "display" "block") }}
+        {{- end }}
         {{- with .Params.destacado }}
         <div class="winner">
           {{ . | $.RenderString (dict "display" "block") }}
